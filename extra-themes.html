@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Extra themes - The Omarchy Manual (Offline)</title>
+    <style>
+:root {
+  --bg-color: #ffffff;
+  --text-color: #1a1a1a;
+  --heading-color: #000000;
+  --link-color: #2563eb;
+  --link-hover: #1d4ed8;
+  --border-color: #e5e7eb;
+  --code-bg: #f3f4f6;
+  --nav-bg: #f9fafb;
+  --sidebar-width: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f0f0f;
+    --text-color: #e5e5e5;
+    --heading-color: #ffffff;
+    --link-color: #60a5fa;
+    --link-hover: #93c5fd;
+    --border-color: #374151;
+    --code-bg: #1f2937;
+    --nav-bg: #171717;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text-color);
+  background: var(--bg-color);
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--nav-bg);
+  border-right: 1px solid var(--border-color);
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px 0;
+  z-index: 100;
+}
+
+.sidebar-header {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 15px;
+}
+
+.sidebar-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin: 0 0 5px 0;
+  line-height: 1.3;
+}
+
+.sidebar-author {
+  font-size: 0.85rem;
+  color: var(--text-color);
+  opacity: 0.7;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  margin: 0;
+}
+
+.nav-link {
+  display: block;
+  padding: 6px 20px;
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+  line-height: 1.4;
+}
+
+.nav-link:hover {
+  background: var(--border-color);
+  color: var(--link-color);
+}
+
+.nav-link.active {
+  background: var(--border-color);
+  border-left-color: var(--link-color);
+  color: var(--link-color);
+  font-weight: 500;
+}
+
+.nav-section {
+  font-weight: 600;
+  color: var(--heading-color);
+  padding: 15px 20px 5px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 40px 60px;
+  max-width: 800px;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading-color);
+  margin-top: 2em;
+  margin-bottom: 0.8em;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+h1 { font-size: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.3em; margin-top: 0; }
+h2 { font-size: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.2em; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.1rem; }
+
+p {
+  margin: 0 0 1.2em 0;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+/* Code */
+code {
+  font-family: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace;
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+pre {
+  background: var(--code-bg);
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1.5em 0;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.95rem;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+th {
+  font-weight: 600;
+  background: var(--nav-bg);
+}
+
+tr:hover {
+  background: var(--nav-bg);
+}
+
+/* Lists */
+ul, ol {
+  margin: 1em 0;
+  padding-left: 2em;
+}
+
+li {
+  margin: 0.4em 0;
+}
+
+/* Blockquotes */
+blockquote {
+  border-left: 4px solid var(--link-color);
+  margin: 1.5em 0;
+  padding: 0.5em 0 0.5em 1em;
+  background: var(--nav-bg);
+  border-radius: 0 4px 4px 0;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1em 0;
+}
+
+/* Horizontal Rule */
+hr {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 2em 0;
+}
+
+/* Page Navigation */
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3em;
+  padding-top: 2em;
+  border-top: 2px solid var(--border-color);
+}
+
+.page-nav a {
+  padding: 10px 20px;
+  background: var(--nav-bg);
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  max-width: 45%;
+}
+
+.page-nav a:hover {
+  background: var(--border-color);
+  text-decoration: none;
+}
+
+.page-nav-prev::before {
+  content: "← ";
+}
+
+.page-nav-next::after {
+  content: " →";
+}
+
+/* Mobile Toggle */
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 200;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text-color);
+}
+
+/* Heading anchors */
+.heading__link {
+  opacity: 0.3;
+  margin-left: 0.3em;
+  text-decoration: none;
+}
+
+.heading__link:hover {
+  opacity: 1;
+}
+
+/* Emphasis */
+em, i {
+  font-style: italic;
+}
+
+strong, b {
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+    width: 260px;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 60px 20px 20px;
+    max-width: 100%;
+  }
+
+  .mobile-toggle {
+    display: block;
+  }
+
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; }
+}
+
+/* Print styles */
+@media print {
+  .sidebar, .mobile-toggle, .page-nav {
+    display: none;
+  }
+  .main-content {
+    margin-left: 0;
+    max-width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+    <button class="mobile-toggle">☰ Menu</button>
+    <div class="container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+<h1 class="sidebar-title">The Omarchy Manual</h1>
+<span class="sidebar-author">by DHH</span>
+</div>
+<ul class="nav-list">
+<li class="nav-item"><a class="nav-link" href="./welcome-to-omarchy.html">Welcome to Omarchy</a></li>
+<li class="nav-section">The Basics</li>
+<li class="nav-item"><a class="nav-link" href="./getting-started.html">Getting Started</a></li>
+<li class="nav-item"><a class="nav-link" href="./navigation.html">Navigation</a></li>
+<li class="nav-item"><a class="nav-link" href="./themes.html">Themes</a></li>
+<li class="nav-item"><a class="nav-link" href="./universal-clipboard.html">Universal clipboard</a></li>
+<li class="nav-item"><a class="nav-link" href="./hotkeys.html">Hotkeys</a></li>
+<li class="nav-section">The Applications</li>
+<li class="nav-item"><a class="nav-link" href="./terminal.html">Terminal</a></li>
+<li class="nav-item"><a class="nav-link" href="./neovim.html">Neovim</a></li>
+<li class="nav-item"><a class="nav-link" href="./ai.html">AI</a></li>
+<li class="nav-item"><a class="nav-link" href="./development-tools.html">Development Tools</a></li>
+<li class="nav-item"><a class="nav-link" href="./shell-tools.html">Shell Tools</a></li>
+<li class="nav-item"><a class="nav-link" href="./shell-functions.html">Shell Functions</a></li>
+<li class="nav-item"><a class="nav-link" href="./tuis.html">TUIs</a></li>
+<li class="nav-item"><a class="nav-link" href="./guis.html">GUIs</a></li>
+<li class="nav-item"><a class="nav-link" href="./commercial.html">Commercial</a></li>
+<li class="nav-item"><a class="nav-link" href="./filling-out-pdfs.html">Filling out PDFs</a></li>
+<li class="nav-item"><a class="nav-link" href="./web-apps.html">Web Apps</a></li>
+<li class="nav-item"><a class="nav-link" href="./gaming.html">Gaming</a></li>
+<li class="nav-item"><a class="nav-link" href="./windows-vm.html">Windows VM</a></li>
+<li class="nav-item"><a class="nav-link" href="./other-packages.html">Other Packages</a></li>
+<li class="nav-section">Configuration</li>
+<li class="nav-item"><a class="nav-link" href="./updates.html">Updates</a></li>
+<li class="nav-item"><a class="nav-link" href="./dotfiles.html">Dotfiles</a></li>
+<li class="nav-item"><a class="nav-link" href="./monitors.html">Monitors</a></li>
+<li class="nav-item"><a class="nav-link" href="./keyboard-mouse-trackpad.html">Keyboard, Mouse, Trackpad</a></li>
+<li class="nav-item"><a class="nav-link" href="./system-sleep.html">System sleep</a></li>
+<li class="nav-item"><a class="nav-link" href="./fingerprint-fido2-authentication.html">Fingerprint & Fido2 authentication</a></li>
+<li class="nav-item"><a class="nav-link" href="./fonts.html">Fonts</a></li>
+<li class="nav-item"><a class="nav-link" href="./backgrounds.html">Backgrounds</a></li>
+<li class="nav-item"><a class="nav-link" href="./prompt.html">Prompt</a></li>
+<li class="nav-item"><a class="nav-link" href="./common-tweaks.html">Common tweaks</a></li>
+<li class="nav-item"><a class="nav-link active" href="./extra-themes.html">Extra themes</a></li>
+<li class="nav-item"><a class="nav-link" href="./making-your-own-theme.html">Making your own theme</a></li>
+<li class="nav-section">The Rest</li>
+<li class="nav-item"><a class="nav-link" href="./manual-installation.html">Manual installation</a></li>
+<li class="nav-item"><a class="nav-link" href="./mac-support.html">Mac Support</a></li>
+<li class="nav-item"><a class="nav-link" href="./troubleshooting.html">Troubleshooting</a></li>
+<li class="nav-item"><a class="nav-link" href="./faq.html">FAQ</a></li>
+<li class="nav-item"><a class="nav-link" href="./system-snapshots.html">System snapshots</a></li>
+<li class="nav-item"><a class="nav-link" href="./security.html">Security</a></li>
+<li class="nav-item"><a class="nav-link" href="./omarchy-on.html">Omarchy on...</a></li>
+</ul>
+        </nav>
+        <main class="main-content">
+            <h1 id="extra-themes">Extra themes </h1>
+<p>You can install any of these themes by copying the GitHub URL and selecting <code>Install &gt; Style &gt; Theme</code> via the Omarchy menu (<code>Super + Alt + Space</code>). If you want to remove it again, just use <code>Remove &gt; Style &gt; Theme</code> and select it there.</p>
+
+<p><a href="./u/aetheria-jaDcHN.png"><img src="./u/aetheria-jaDcHN.png" alt="aetheria.png"></a>
+<a href="https://github.com/JJDizz1L/aetheria">Aetheria</a></p>
+
+<p><a href="./u/amberbyte-gevf2N.png"><img src="./u/amberbyte-gevf2N.png" alt="amberbyte.png"></a>
+<a href="https://github.com/tahfizhabib/omarchy-amberbyte-theme">Amberbyte</a></p>
+
+<p><a href="./u/arc-blueberry-e64rOP.png"><img src="./u/arc-blueberry-e64rOP.png" alt="arc-blueberry.png"></a>
+<a href="https://github.com/vale-c/omarchy-arc-blueberry">Arc Blueberry</a></p>
+
+<p><a href="./u/archwave-ogNCX2.png"><img src="./u/archwave-ogNCX2.png" alt="archwave.png"></a>
+<a href="https://github.com/davidguttman/archwave">Archwave</a></p>
+
+<p><a href="./u/ash-theme-DnGpEy.png"><img src="./u/ash-theme-DnGpEy.png" alt="ash-theme.png"></a> 
+<a href="https://github.com/bjarneo/omarchy-ash-theme">Ash</a></p>
+
+<p><a href="./u/artzen-ddIz8i.png"><img src="./u/artzen-ddIz8i.png" alt="artzen.png"></a>
+<a href="https://github.com/tahfizhabib/omarchy-artzen-theme">Artzen</a></p>
+
+<p><a href="./u/aura-theme-LfFuUo.png"><img src="./u/aura-theme-LfFuUo.png" alt="aura-theme.png"></a> 
+<a href="https://github.com/bjarneo/omarchy-aura-theme">Aura</a></p>
+
+<p><a href="./u/all-hallows-eve-theme-XQuTDB.webp"><img src="./u/all-hallows-eve-theme-XQuTDB.webp" alt="all-hallows-eve-theme.webp"></a> 
+<a href="https://github.com/guilhermetk/omarchy-all-hallows-eve-theme">All Hallow's Eve</a></p>
+
+<p><a href="./u/atelier-L2xcft.png"><img src="./u/atelier-L2xcft.png" alt="atelier.png"></a>
+<a href="https://github.com/atif-1402/omarchy-atelier-theme">Atelier</a></p>
+
+<p><a href="./u/ayaka-FcJ4UP.png"><img src="./u/ayaka-FcJ4UP.png" alt="ayaka.png"></a> 
+<a href="https://github.com/abhijeet-swami/omarchy-ayaka-theme">Ayaka</a></p>
+
+<p><a href="./u/azure-glow-theme-vLp53z.png"><img src="./u/azure-glow-theme-vLp53z.png" alt="azure-glow-theme.png"></a> 
+<a href="https://github.com/Hydradevx/omarchy-azure-glow-theme">Azure Glow</a></p>
+
+<p><a href="./u/batou-pCugc6.png"><img src="./u/batou-pCugc6.png" alt="batou.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-batou-theme">Batou</a></p>
+
+<p><a href="./u/bauhaus-ZDRJnD.png"><img src="./u/bauhaus-ZDRJnD.png" alt="bauhaus.png"></a> 
+<a href="https://github.com/somerocketeer/omarchy-bauhaus-theme">Bauhaus</a></p>
+
+<p><a href="./u/biscuit-5ZFemm.png"><img src="./u/biscuit-5ZFemm.png" alt="biscuit.png"></a>
+<a href="https://github.com/OldJobobo/omarchy-biscuit-de-mar-dark-theme">Biscuit de Mar Dark</a></p>
+
+<p><a href="./u/black-arch-gveh1G.png"><img src="./u/black-arch-gveh1G.png" alt="black-arch.png"></a>
+<a href="https://github.com/ankur311sudo/black_arch">Black Arch</a></p>
+
+<p><a href="./u/black-gold-qUepi7.png"><img src="./u/black-gold-qUepi7.png" alt="black-gold.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-blackgold-theme">Black Gold</a></p>
+
+<p><a href="./u/black-turq-YQQZhg.png"><img src="./u/black-turq-YQQZhg.png" alt="black-turq.png"></a> 
+<a href="https://github.com/HANCORE-linux/omarchy-blackturq-theme">Black Turq</a></p>
+
+<p><a href="./u/bluedotrb-D9Cqtr.png"><img src="./u/bluedotrb-D9Cqtr.png" alt="bluedotrb.png"></a> 
+<a href="https://github.com/dotsilva/omarchy-bluedotrb-theme">bluedotrb</a></p>
+
+<p><a href="./u/blueridge-theme-fkB0tl.png"><img src="./u/blueridge-theme-fkB0tl.png" alt="blueridge-theme.png"></a> 
+<a href="https://github.com/hipsterusername/omarchy-blueridge-dark-theme">Blue Ridge Dark</a></p>
+
+<p><a href="./u/catppuccin-mocha-dark-mNVF5H.png"><img src="./u/catppuccin-mocha-dark-mNVF5H.png" alt="catppuccin-mocha-dark.png"></a>
+<a href="https://github.com/Luquatic/omarchy-catppuccin-dark">Catppuccin Mocha Dark</a></p>
+
+<p><a href="./u/citrus-cynapse-9rtDDg.png"><img src="./u/citrus-cynapse-9rtDDg.png" alt="citrus-cynapse.png"></a>
+<a href="https://github.com/Grey-007/citrus-cynapse">Citrus Cynapse</a></p>
+
+<p><a href="./u/city-783-7xHciV.png"><img src="./u/city-783-7xHciV.png" alt="city-783.png"></a>
+<a href="https://github.com/OldJobobo/omarchy-city-783-theme">City-783</a></p>
+
+<p><a href="./u/cobalt2-RGgNWQ.png"><img src="./u/cobalt2-RGgNWQ.png" alt="cobalt2.png"></a>
+<a href="https://github.com/hoblin/omarchy-cobalt2-theme">Cobalt2</a></p>
+
+<p><a href="./u/cpunk-hcNDrl.png"><img src="./u/cpunk-hcNDrl.png" alt="cpunk.png"></a>
+<a href="https://github.com/stannorbvb-cmd/cpunk">CpUnk</a></p>
+
+<p><a href="./u/darcula-boUMqL.png"><img src="./u/darcula-boUMqL.png" alt="darcula.png"></a> 
+<a href="https://github.com/noahljungberg/omarchy-darcula-theme">Darcula</a></p>
+
+<p><a href="./u/demon-b0AEYS.png"><img src="./u/demon-b0AEYS.png" alt="demon.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-demon-theme">Demon</a></p>
+
+<p><a href="./u/dotrb-Ev8dB3.png"><img src="./u/dotrb-Ev8dB3.png" alt="dotrb.png"></a>
+<a href="https://github.com/dotsilva/omarchy-dotrb-theme">Dotrb</a></p>
+
+<p><a href="./u/drac-jUSHEO.png"><img src="./u/drac-jUSHEO.png" alt="drac.png"></a>
+<a href="https://github.com/ShehabShaef/omarchy-drac-theme">Drac</a></p>
+
+<p><a href="./u/dracula-theme-Rq2gWj.png"><img src="./u/dracula-theme-Rq2gWj.png" alt="dracula-theme.png"></a> 
+<a href="https://github.com/catlee/omarchy-dracula-theme">Dracula</a></p>
+
+<p><a href="./u/eldritch-6rfAov.png"><img src="./u/eldritch-6rfAov.png" alt="eldritch.png"></a>
+<a href="https://github.com/eldritch-theme/omarchy">Eldritch</a></p>
+
+<p><a href="./u/event-horizon-c8ryZU.png"><img src="./u/event-horizon-c8ryZU.png" alt="event-horizon.png"></a>
+<a href="https://github.com/OldJobobo/omarchy-event-horizon-theme">Event Horizon</a></p>
+
+<p><a href="./u/evergarden-euPINv.png"><img src="./u/evergarden-euPINv.png" alt="evergarden.png"></a>
+<a href="https://github.com/celsobenedetti/omarchy-evergarden">Evergarden</a></p>
+
+<p><a href="./u/felix-theme-vk8Fgx.png"><img src="./u/felix-theme-vk8Fgx.png" alt="felix-theme.png"></a> 
+<a href="https://github.com/TyRichards/omarchy-felix-theme">Felix</a></p>
+
+<p><a href="./u/fireside-3NyKEj.png"><img src="./u/fireside-3NyKEj.png" alt="fireside.png"></a> 
+<a href="https://github.com/bjarneo/omarchy-fireside-theme">Fireside</a></p>
+
+<p><a href="./u/flat-dracula-UDlJ2T.png"><img src="./u/flat-dracula-UDlJ2T.png" alt="flat-dracula.png"></a>
+<a href="https://github.com/OldJobobo/omarchy-flat-dracula-theme">Flat Dracula</a></p>
+
+<p><a href="./u/flexoki-dark-theme-meZCr4.png"><img src="./u/flexoki-dark-theme-meZCr4.png" alt="flexoki-dark-theme.png"></a> 
+<a href="https://github.com/euandeas/omarchy-flexoki-dark-theme">Flexoki Dark</a></p>
+
+<p><a href="./u/forest-green-hYkgXb.png"><img src="./u/forest-green-hYkgXb.png" alt="forest-green.png"></a>
+<a href="https://github.com/abhijeet-swami/omarchy-forest-green-theme">Forest Green</a></p>
+
+<p><a href="./u/frost-zu4B6C.png"><img src="./u/frost-zu4B6C.png" alt="frost.png"></a> 
+<a href="https://github.com/bjarneo/omarchy-frost-theme">Frost</a></p>
+
+<p><a href="./u/futurism-theme-2w6HZI.png"><img src="./u/futurism-theme-2w6HZI.png" alt="futurism-theme.png"></a> 
+<a href="https://github.com/bjarneo/omarchy-futurism-theme">Futurism</a></p>
+
+<p><a href="./u/ghost-pastel-ZgK0Ne.png"><img src="./u/ghost-pastel-ZgK0Ne.png" alt="ghost-pastel.png"></a>
+<a href="https://github.com/row-huh/omarchy-ghost-pastel-theme">Ghost Pastel</a></p>
+
+<p><a href="./u/goldrush-bzSWXn.png"><img src="./u/goldrush-bzSWXn.png" alt="goldrush.png"></a> 
+<a href="https://github.com/tahayvr/omarchy-gold-rush-theme">Gold Rush</a></p>
+
+<p><a href="./u/thegreek-rPS5HB.png"><img src="./u/thegreek-rPS5HB.png" alt="thegreek.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-thegreek-theme">The Greek</a></p>
+
+<p><a href="./u/greek-noir-u9xqyi.png"><img src="./u/greek-noir-u9xqyi.png" alt="greek-noir.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-greek-noir-theme">Greek Noir</a></p>
+
+<p><a href="./u/omarchy-lush-green-fZgXeQ.png"><img src="./u/omarchy-lush-green-fZgXeQ.png" alt="omarchy-lush-green.png"></a> 
+<a href="https://github.com/kalk-ak/omarchy-green-garden-theme">Green Garden</a></p>
+
+<p><a href="./u/greenhakker-theme-LWigNZ.jpg"><img src="./u/greenhakker-theme-LWigNZ.jpg" alt="greenhakker-theme.jpg"></a> 
+<a href="https://github.com/joaquinmeza/omarchy-hakker-green-theme">Green Hakkar</a></p>
+
+<p><a href="./u/gruvu-wYS1LM.png"><img src="./u/gruvu-wYS1LM.png" alt="gruvu.png"></a>
+<a href="https://github.com/ankur311sudo/gruvu">Gruvu</a></p>
+
+<p><a href="./u/harbor-FYmTgs.png"><img src="./u/harbor-FYmTgs.png" alt="harbor.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-harbor-theme">Harbor</a></p>
+
+<p><a href="./u/harbor-dark-tLwJe3.png"><img src="./u/harbor-dark-tLwJe3.png" alt="harbor-dark.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-harbordark-theme">Harbor Dark</a></p>
+
+<p><a href="./u/hinterlands-nh7aFP.png"><img src="./u/hinterlands-nh7aFP.png" alt="hinterlands.png"></a>
+<a href="https://github.com/OldJobobo/omarchy-hinterlands-theme">Hinterlands</a></p>
+
+<p><a href="./u/infernium-jTFC59.png"><img src="./u/infernium-jTFC59.png" alt="infernium.png"></a>
+<a href="https://github.com/RiO7MAKK3R/omarchy-infernium-dark-theme">Infernium</a></p>
+
+<p><a href="./u/inky-pinky-qsAqVD.png"><img src="./u/inky-pinky-qsAqVD.png" alt="inky-pinky.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-inkypinky-theme">Inky Pinky</a></p>
+
+<p><a href="./u/last-horizon-YLrE41.png"><img src="./u/last-horizon-YLrE41.png" alt="last-horizon.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-lasthorizon-theme">Last Horizon</a></p>
+
+<p><a href="./u/lumon-HCkjRq.png"><img src="./u/lumon-HCkjRq.png" alt="lumon.png"></a>
+<a href="https://github.com/OldJobobo/omarchy-lumon-theme">Lumon</a></p>
+
+<p><a href="./u/mapquest-WsJvyQ.png"><img src="./u/mapquest-WsJvyQ.png" alt="mapquest.png"></a>
+<a href="https://github.com/ItsABigIgloo/omarchy-mapquest-theme">Map Quest</a></p>
+
+<p><a href="./u/mars-theme-r03GXm.png"><img src="./u/mars-theme-r03GXm.png" alt="mars-theme.png"></a> 
+<a href="https://github.com/steve-lohmeyer/omarchy-mars-theme">Mars</a></p>
+
+<p><a href="./u/mechanoonna-DNCESY.png"><img src="./u/mechanoonna-DNCESY.png" alt="mechanoonna.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-mechanoonna-theme">Mechanoonna</a></p>
+
+<p><a href="./u/miasma-FCluYv.png"><img src="./u/miasma-FCluYv.png" alt="miasma.png"></a>
+<a href="https://github.com/OldJobobo/omarchy-miasma-theme">Miasma</a></p>
+
+<p><a href="./u/midnight-theme-I5HKym.png"><img src="./u/midnight-theme-I5HKym.png" alt="midnight-theme.png"></a>
+<a href="https://github.com/JaxonWright/omarchy-midnight-theme">Midnight</a></p>
+
+<p><a href="./u/milkymatcha-theme-JFT2X2.png"><img src="./u/milkymatcha-theme-JFT2X2.png" alt="milkymatcha-theme.png"></a> 
+<a href="https://github.com/hipsterusername/omarchy-milkmatcha-light-theme">Milky Matcha</a></p>
+
+<p><a href="./u/monochrome-theme-GwATD6.png"><img src="./u/monochrome-theme-GwATD6.png" alt="monochrome-theme.png"></a> 
+<a href="https://github.com/Swarnim114/omarchy-monochrome-theme">Monochrome</a></p>
+
+<p><a href="./u/monokai-UoJwdC.png"><img src="./u/monokai-UoJwdC.png" alt="monokai.png"></a> 
+<a href="https://github.com/bjarneo/omarchy-monokai-theme">Monokai</a></p>
+
+<p><a href="./u/nagai-poolside-twaJTF.png"><img src="./u/nagai-poolside-twaJTF.png" alt="nagai-poolside.png"></a> 
+<a href="https://github.com/somerocketeer/omarchy-nagai-poolside-theme">Nagai Poolside</a></p>
+
+<p><a href="./u/neo-sploosh-JWbVVa.png"><img src="./u/neo-sploosh-JWbVVa.png" alt="neo-sploosh.png"></a>
+<a href="https://github.com/monoooki/omarchy-neo-sploosh-theme">Neo Sploosh</a></p>
+
+<p><a href="./u/neovoid-fVklHO.png"><img src="./u/neovoid-fVklHO.png" alt="neovoid.png"></a>
+<a href="https://github.com/RiO7MAKK3R/omarchy-neovoid-theme">Neovoid</a></p>
+
+<p><a href="./u/nes-theme-1Z6uqG.png"><img src="./u/nes-theme-1Z6uqG.png" alt="nes-theme.png"></a> 
+<a href="https://github.com/bjarneo/omarchy-nes-theme">NES</a></p>
+
+<p><a href="./u/omacarchy-QPQF1d.png"><img src="./u/omacarchy-QPQF1d.png" alt="omacarchy.png"></a>
+<a href="https://github.com/RiO7MAKK3R/omarchy-omacarchy-theme">Omacarchy</a></p>
+
+<p><a href="./u/one-dark-pro-lm5SO2.png"><img src="./u/one-dark-pro-lm5SO2.png" alt="one-dark-pro.png"></a> 
+<a href="https://github.com/sc0ttman/omarchy-one-dark-pro-theme">One Dark Pro</a></p>
+
+<p><a href="./u/oxocarbon-3C2AtT.png"><img src="./u/oxocarbon-3C2AtT.png" alt="oxocarbon.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-oxocarbon-theme">Oxo Carbon</a></p>
+
+<p><a href="./u/pandora-WwROvb.png"><img src="./u/pandora-WwROvb.png" alt="pandora.png"></a>
+<a href="https://github.com/imbypass/omarchy-pandora-theme">Pandora</a></p>
+
+<p><a href="./u/pina-0TNGvx.png"><img src="./u/pina-0TNGvx.png" alt="pina.png"></a> 
+<a href="https://github.com/bjarneo/omarchy-pina-theme">Pina</a></p>
+
+<p><a href="./u/pink-blood-Fh9voH.png"><img src="./u/pink-blood-Fh9voH.png" alt="pink-blood.png"></a>
+<a href="https://github.com/ITSZXY/pink-blood-omarchy-theme">Pink Blood</a></p>
+
+<p><a href="./u/pulsar-theme-DMUX7U.png"><img src="./u/pulsar-theme-DMUX7U.png" alt="pulsar-theme.png"></a> 
+<a href="https://github.com/bjarneo/omarchy-pulsar-theme">Pulsar</a></p>
+
+<p><a href="./u/purple-moon-S9IiCU.png"><img src="./u/purple-moon-S9IiCU.png" alt="purple-moon.png"></a>
+<a href="https://github.com/Grey-007/purple-moon">Purple Moon</a></p>
+
+<p><a href="./u/purplewave-ZGiAbQ.png"><img src="./u/purplewave-ZGiAbQ.png" alt="purplewave.png"></a> 
+<a href="https://github.com/dotsilva/omarchy-purplewave-theme">Purplewave</a></p>
+
+<p><a href="./u/rainynight-auQymU.png"><img src="./u/rainynight-auQymU.png" alt="rainynight.png"></a>
+<a href="https://github.com/atif-1402/omarchy-rainynight-theme">Rainy Night</a></p>
+
+<p><a href="./u/red-monarch-VYuVL2.png"><img src="./u/red-monarch-VYuVL2.png" alt="red-monarch.png"></a>
+<a href="https://github.com/kamatealif/omarchy-red-monarch-theme">Red Monarch</a></p>
+
+<p><a href="./u/retro-82-pegjCg.png"><img src="./u/retro-82-pegjCg.png" alt="retro-82.png"></a>
+<a href="https://github.com/OldJobobo/omarchy-retro-82-theme">Retro 82</a></p>
+
+<p><a href="./u/retropc-theme-a24vKN.png"><img src="./u/retropc-theme-a24vKN.png" alt="retropc-theme.png"></a> 
+<a href="https://github.com/rondilley/omarchy-retropc-theme">RetroPC</a></p>
+
+<p><a href="./u/robzee84-N1hj0E.png"><img src="./u/robzee84-N1hj0E.png" alt="robzee84.png"></a>
+<a href="https://github.com/robzolkos/omarchy-robzee84-theme">RobZee84</a></p>
+
+<p><a href="./u/rose-pine-dark-pIMUcV.webp"><img src="./u/rose-pine-dark-pIMUcV.webp" alt="rose-pine-dark.webp"></a> 
+<a href="https://github.com/guilhermetk/omarchy-rose-pine-dark">Rose Pine Dark</a></p>
+
+<p><a href="./u/rose-of-dune-bX5Vhf.png"><img src="./u/rose-of-dune-bX5Vhf.png" alt="rose-of-dune.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-roseofdune-theme">Rose of Dune</a></p>
+
+<p><a href="./u/sakura-njsB9m.png"><img src="./u/sakura-njsB9m.png" alt="sakura.png"></a> 
+<a href="https://github.com/bjarneo/omarchy-sakura-theme">Sakura</a></p>
+
+<p><a href="./u/sapphire-tocQNg.png"><img src="./u/sapphire-tocQNg.png" alt="sapphire.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-sapphire-theme">Sapphire</a></p>
+
+<p><a href="./u/shades-of-jade-uSYodf.png"><img src="./u/shades-of-jade-uSYodf.png" alt="shades-of-jade.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-shadesofjade-theme">Shades of Jade</a></p>
+
+<p><a href="./u/space-monkey-theme-UGmUHp.jpg"><img src="./u/space-monkey-theme-UGmUHp.jpg" alt="space-monkey-theme.jpg"></a> 
+<a href="https://github.com/TyRichards/omarchy-space-monkey-theme/">Space Monkey</a></p>
+
+<p><a href="./u/snow-theme-MDtvlu.png"><img src="./u/snow-theme-MDtvlu.png" alt="snow-theme.png"></a> 
+<a href="https://github.com/bjarneo/omarchy-snow-theme">Snow</a></p>
+
+<p><a href="./u/snow-black-LXbCcU.png"><img src="./u/snow-black-LXbCcU.png" alt="snow-black.png"></a>
+<a href="https://github.com/ankur311sudo/snow_black">Snow Black</a></p>
+
+<p><a href="./u/solarized-theme-9OhQ7Y.png"><img src="./u/solarized-theme-9OhQ7Y.png" alt="solarized-theme.png"></a> 
+<a href="https://github.com/Gazler/omarchy-solarized-theme">Solarized</a></p>
+
+<p><a href="./u/solarized-light2-OTGWbc.png"><img src="./u/solarized-light2-OTGWbc.png" alt="solarized-light2.png"></a> 
+<a href="https://github.com/dfrico/omarchy-solarized-light-theme">Solarized Light</a></p>
+
+<p><a href="./u/solarized-osaka-theme-9pnXgG.png"><img src="./u/solarized-osaka-theme-9pnXgG.png" alt="solarized-osaka-theme.png"></a> 
+<a href="https://github.com/motorsss/omarchy-solarizedosaka-theme">Solarized Osaka</a></p>
+
+<p><a href="./u/solitude-gJpmBW.png"><img src="./u/solitude-gJpmBW.png" alt="solitude.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-solitude-theme">Solitude</a></p>
+
+<p><a href="./u/sunset-PsLG4m.png"><img src="./u/sunset-PsLG4m.png" alt="sunset.png"></a>
+<a href="https://github.com/rondilley/omarchy-sunset-theme">Sunset</a></p>
+
+<p><a href="./u/sunsetdrive-UV9Gss.png"><img src="./u/sunsetdrive-UV9Gss.png" alt="sunsetdrive.png"></a>
+<a href="https://github.com/tahayvr/omarchy-sunset-drive-theme">Sunset Drive</a></p>
+
+<p><a href="./u/super-game-bro-theme-2DNtSt.png"><img src="./u/super-game-bro-theme-2DNtSt.png" alt="super-game-bro-theme.png"></a> 
+<a href="https://github.com/TyRichards/omarchy-super-game-bro-theme">Super Game Bro</a></p>
+
+<p><a href="./u/synthwave-theme-7yHWFA.png"><img src="./u/synthwave-theme-7yHWFA.png" alt="synthwave-theme.png"></a> 
+<a href="https://github.com/omacom-io/omarchy-synthwave84-theme/">Synthwave '84</a></p>
+
+<p><a href="./u/temerald-aTOeZ9.png"><img src="./u/temerald-aTOeZ9.png" alt="Temerald.png"></a>
+<a href="https://github.com/Ahmad-Mtr/omarchy-temerald-theme">Temerald</a></p>
+
+<p><a href="./u/tokyo-night-oled-nTsHOs.png"><img src="./u/tokyo-night-oled-nTsHOs.png" alt="tokyo-night-oled.png"></a>
+<a href="https://github.com/Justin-De-Sio/omarchy-tokyoled-theme">Tokyo Night OLED</a></p>
+
+<p><a href="./u/torrentz-hydra-sPkd8k.png"><img src="./u/torrentz-hydra-sPkd8k.png" alt="torrentz-hydra.png"></a>
+<a href="https://github.com/monoooki/omarchy-torrentz-hydra-theme">Torrentz Hydra</a></p>
+
+<p><a href="./u/tycho-vTGePC.png"><img src="./u/tycho-vTGePC.png" alt="tycho.png"></a>
+<a href="https://github.com/leonardobetti/omarchy-tycho">Tycho</a></p>
+
+<p><a href="./u/waffle-cat-SSnrsG.png"><img src="./u/waffle-cat-SSnrsG.png" alt="waffle-cat.png"></a>
+<a href="https://github.com/OldJobobo/omarchy-waffle-cat-theme">Waffle Cat</a></p>
+
+<p><a href="./u/waveform-theme-ZiWq97.png"><img src="./u/waveform-theme-ZiWq97.png" alt="waveform-theme.png"></a>
+<a href="https://github.com/hipsterusername/omarchy-waveform-dark-theme">Waveform Dark</a></p>
+
+<p><a href="./u/whitegold-HGrllY.png"><img src="./u/whitegold-HGrllY.png" alt="whitegold.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-whitegold-theme">White Gold</a></p>
+
+<p><a href="./u/windows-dark-mode-5MIFmi.png"><img src="./u/windows-dark-mode-5MIFmi.png" alt="windows-dark-mode.png"></a>
+<a href="https://github.com/oldjobobo/omarchy-windows-dark-mode-theme">Windows Dark Mode</a></p>
+
+<p><a href="./u/van-gogh-bwoogF.png"><img src="./u/van-gogh-bwoogF.png" alt="van-gogh.png"></a>
+<a href="https://github.com/Nirmal314/omarchy-van-gogh-theme">Van Gogh</a></p>
+
+<p><a href="./u/velvet-night-tGkahY.png"><img src="./u/velvet-night-tGkahY.png" alt="velvet-night.png"></a>
+<a href="https://github.com/HANCORE-linux/omarchy-velvetnight-theme">Velvet Night</a></p>
+
+<p><a href="./u/vesper-1tdScF.png"><img src="./u/vesper-1tdScF.png" alt="vesper.png"></a>
+<a href="https://github.com/thmoee/omarchy-vesper-theme">Vesper</a></p>
+
+<p><a href="./u/vhs80-8MnZ4x.png"><img src="./u/vhs80-8MnZ4x.png" alt="vhs80.png"></a> 
+<a href="https://github.com/tahayvr/omarchy-vhs80-theme">VHS 80</a></p>
+
+<p><a href="./u/void-Q9aUIc.png"><img src="./u/void-Q9aUIc.png" alt="void.png"></a> 
+<a href="https://github.com/vyrx-dev/omarchy-void-theme">Void</a></p>
+            <div class="page-nav"><a href="./common-tweaks.html" class="page-nav-prev">Common tweaks</a><a href="./making-your-own-theme.html" class="page-nav-next">Making your own theme</a></div>
+        </main>
+    </div>
+    
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const toggle = document.querySelector('.mobile-toggle');
+  const sidebar = document.querySelector('.sidebar');
+
+  if (toggle && sidebar) {
+    toggle.addEventListener('click', function() {
+      sidebar.classList.toggle('open');
+    });
+
+    // Close sidebar when clicking on a link (mobile)
+    sidebar.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        if (window.innerWidth <= 768) {
+          sidebar.classList.remove('open');
+        }
+      });
+    });
+  }
+
+  // Add smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>

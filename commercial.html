@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Commercial - The Omarchy Manual (Offline)</title>
+    <style>
+:root {
+  --bg-color: #ffffff;
+  --text-color: #1a1a1a;
+  --heading-color: #000000;
+  --link-color: #2563eb;
+  --link-hover: #1d4ed8;
+  --border-color: #e5e7eb;
+  --code-bg: #f3f4f6;
+  --nav-bg: #f9fafb;
+  --sidebar-width: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0f0f0f;
+    --text-color: #e5e5e5;
+    --heading-color: #ffffff;
+    --link-color: #60a5fa;
+    --link-hover: #93c5fd;
+    --border-color: #374151;
+    --code-bg: #1f2937;
+    --nav-bg: #171717;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text-color);
+  background: var(--bg-color);
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--nav-bg);
+  border-right: 1px solid var(--border-color);
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px 0;
+  z-index: 100;
+}
+
+.sidebar-header {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 15px;
+}
+
+.sidebar-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin: 0 0 5px 0;
+  line-height: 1.3;
+}
+
+.sidebar-author {
+  font-size: 0.85rem;
+  color: var(--text-color);
+  opacity: 0.7;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  margin: 0;
+}
+
+.nav-link {
+  display: block;
+  padding: 6px 20px;
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+  line-height: 1.4;
+}
+
+.nav-link:hover {
+  background: var(--border-color);
+  color: var(--link-color);
+}
+
+.nav-link.active {
+  background: var(--border-color);
+  border-left-color: var(--link-color);
+  color: var(--link-color);
+  font-weight: 500;
+}
+
+.nav-section {
+  font-weight: 600;
+  color: var(--heading-color);
+  padding: 15px 20px 5px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 40px 60px;
+  max-width: 800px;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading-color);
+  margin-top: 2em;
+  margin-bottom: 0.8em;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+h1 { font-size: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.3em; margin-top: 0; }
+h2 { font-size: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.2em; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.1rem; }
+
+p {
+  margin: 0 0 1.2em 0;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+/* Code */
+code {
+  font-family: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace;
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+pre {
+  background: var(--code-bg);
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1.5em 0;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.95rem;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+th {
+  font-weight: 600;
+  background: var(--nav-bg);
+}
+
+tr:hover {
+  background: var(--nav-bg);
+}
+
+/* Lists */
+ul, ol {
+  margin: 1em 0;
+  padding-left: 2em;
+}
+
+li {
+  margin: 0.4em 0;
+}
+
+/* Blockquotes */
+blockquote {
+  border-left: 4px solid var(--link-color);
+  margin: 1.5em 0;
+  padding: 0.5em 0 0.5em 1em;
+  background: var(--nav-bg);
+  border-radius: 0 4px 4px 0;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1em 0;
+}
+
+/* Horizontal Rule */
+hr {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 2em 0;
+}
+
+/* Page Navigation */
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3em;
+  padding-top: 2em;
+  border-top: 2px solid var(--border-color);
+}
+
+.page-nav a {
+  padding: 10px 20px;
+  background: var(--nav-bg);
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  max-width: 45%;
+}
+
+.page-nav a:hover {
+  background: var(--border-color);
+  text-decoration: none;
+}
+
+.page-nav-prev::before {
+  content: "← ";
+}
+
+.page-nav-next::after {
+  content: " →";
+}
+
+/* Mobile Toggle */
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 200;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text-color);
+}
+
+/* Heading anchors */
+.heading__link {
+  opacity: 0.3;
+  margin-left: 0.3em;
+  text-decoration: none;
+}
+
+.heading__link:hover {
+  opacity: 1;
+}
+
+/* Emphasis */
+em, i {
+  font-style: italic;
+}
+
+strong, b {
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+    width: 260px;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 60px 20px 20px;
+    max-width: 100%;
+  }
+
+  .mobile-toggle {
+    display: block;
+  }
+
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; }
+}
+
+/* Print styles */
+@media print {
+  .sidebar, .mobile-toggle, .page-nav {
+    display: none;
+  }
+  .main-content {
+    margin-left: 0;
+    max-width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+    <button class="mobile-toggle">☰ Menu</button>
+    <div class="container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+<h1 class="sidebar-title">The Omarchy Manual</h1>
+<span class="sidebar-author">by DHH</span>
+</div>
+<ul class="nav-list">
+<li class="nav-item"><a class="nav-link" href="./welcome-to-omarchy.html">Welcome to Omarchy</a></li>
+<li class="nav-section">The Basics</li>
+<li class="nav-item"><a class="nav-link" href="./getting-started.html">Getting Started</a></li>
+<li class="nav-item"><a class="nav-link" href="./navigation.html">Navigation</a></li>
+<li class="nav-item"><a class="nav-link" href="./themes.html">Themes</a></li>
+<li class="nav-item"><a class="nav-link" href="./universal-clipboard.html">Universal clipboard</a></li>
+<li class="nav-item"><a class="nav-link" href="./hotkeys.html">Hotkeys</a></li>
+<li class="nav-section">The Applications</li>
+<li class="nav-item"><a class="nav-link" href="./terminal.html">Terminal</a></li>
+<li class="nav-item"><a class="nav-link" href="./neovim.html">Neovim</a></li>
+<li class="nav-item"><a class="nav-link" href="./ai.html">AI</a></li>
+<li class="nav-item"><a class="nav-link" href="./development-tools.html">Development Tools</a></li>
+<li class="nav-item"><a class="nav-link" href="./shell-tools.html">Shell Tools</a></li>
+<li class="nav-item"><a class="nav-link" href="./shell-functions.html">Shell Functions</a></li>
+<li class="nav-item"><a class="nav-link" href="./tuis.html">TUIs</a></li>
+<li class="nav-item"><a class="nav-link" href="./guis.html">GUIs</a></li>
+<li class="nav-item"><a class="nav-link active" href="./commercial.html">Commercial</a></li>
+<li class="nav-item"><a class="nav-link" href="./filling-out-pdfs.html">Filling out PDFs</a></li>
+<li class="nav-item"><a class="nav-link" href="./web-apps.html">Web Apps</a></li>
+<li class="nav-item"><a class="nav-link" href="./gaming.html">Gaming</a></li>
+<li class="nav-item"><a class="nav-link" href="./windows-vm.html">Windows VM</a></li>
+<li class="nav-item"><a class="nav-link" href="./other-packages.html">Other Packages</a></li>
+<li class="nav-section">Configuration</li>
+<li class="nav-item"><a class="nav-link" href="./updates.html">Updates</a></li>
+<li class="nav-item"><a class="nav-link" href="./dotfiles.html">Dotfiles</a></li>
+<li class="nav-item"><a class="nav-link" href="./monitors.html">Monitors</a></li>
+<li class="nav-item"><a class="nav-link" href="./keyboard-mouse-trackpad.html">Keyboard, Mouse, Trackpad</a></li>
+<li class="nav-item"><a class="nav-link" href="./system-sleep.html">System sleep</a></li>
+<li class="nav-item"><a class="nav-link" href="./fingerprint-fido2-authentication.html">Fingerprint & Fido2 authentication</a></li>
+<li class="nav-item"><a class="nav-link" href="./fonts.html">Fonts</a></li>
+<li class="nav-item"><a class="nav-link" href="./backgrounds.html">Backgrounds</a></li>
+<li class="nav-item"><a class="nav-link" href="./prompt.html">Prompt</a></li>
+<li class="nav-item"><a class="nav-link" href="./common-tweaks.html">Common tweaks</a></li>
+<li class="nav-item"><a class="nav-link" href="./extra-themes.html">Extra themes</a></li>
+<li class="nav-item"><a class="nav-link" href="./making-your-own-theme.html">Making your own theme</a></li>
+<li class="nav-section">The Rest</li>
+<li class="nav-item"><a class="nav-link" href="./manual-installation.html">Manual installation</a></li>
+<li class="nav-item"><a class="nav-link" href="./mac-support.html">Mac Support</a></li>
+<li class="nav-item"><a class="nav-link" href="./troubleshooting.html">Troubleshooting</a></li>
+<li class="nav-item"><a class="nav-link" href="./faq.html">FAQ</a></li>
+<li class="nav-item"><a class="nav-link" href="./system-snapshots.html">System snapshots</a></li>
+<li class="nav-item"><a class="nav-link" href="./security.html">Security</a></li>
+<li class="nav-item"><a class="nav-link" href="./omarchy-on.html">Omarchy on...</a></li>
+</ul>
+        </nav>
+        <main class="main-content">
+            <h1 id="commercial-apps-services">Commercial apps/services </h1>
+<p>Omarchy is mostly focused on providing free, open source software, but it's not religious about it. Sometimes the best solution is a commercial offering, and that's just fine. Here are some of the options we provide an easy installation for.</p>
+<h2 id="1password">1Password </h2>
+<p>Keeping your passwords in a password manager is a best practice. Doubly so if you're working with a team. And <a href="https://1password.com/">1password</a> is a great solution, which also comes with a command line tool for integrating key lookups in scripts.</p>
+
+<p>You start 1Password with <code>Super + Shift + /</code>.</p>
+<h2 id="typora">Typora </h2>
+<p><a href="https://typora.io/">Typora</a> is a minimal, distraction-free writing tool in the same spirit as iA Writer for the Mac and Windows. Like Obsidian, it uses Markdown for formatting, but in a way that's focused on writing individual pieces or essays and very little else.</p>
+
+<p>Best used in full screen mode (F11) for that totally immersive nothing-but-words look.</p>
+
+<p>It comes with a 15-day free trial, and is then a $15 one-time cost.</p>
+
+<p>You start Typora using the application launcher (<code>Super + Space</code>).</p>
+<h2 id="spotify">Spotify </h2>
+<p><a href="https://spotify.com/">Spotify</a> is the world's most popular streaming music service. And the Linux application provides everything you'd expect, including offline playing.</p>
+
+<p>You start Spotify using <code>Super + Shift + M</code>.</p>
+<h2 id="dropbox">Dropbox </h2>
+<p><a href="https://www.dropbox.com/">Dropbox</a> is a great way to sync files between machines while keeping a backup in the cloud. To set it up, select <em>Install &gt; Service &gt; Dropbox</em> from the Omarchy menu. </p>
+<h2 id="tailscale">Tailscale </h2>
+<p><a href="https://tailscale.com/">Tailscale</a> is a mesh VPN that makes getting access to all your computers and servers over the internet securely super simple way. To set it up, select <em>Install &gt; Service &gt; Tailscale</em> from the Omarchy menu.</p>
+<h2 id="nordvpn">NordVPN </h2>
+<p><a href="https://nordvpn.com/">NordVPN</a> is a standard VPN service that lets you exit your traffic from most regions around the world. To set it up, select <em>Install &gt; Service &gt; NordVPN</em> from the Omarchy menu.</p>
+            <div class="page-nav"><a href="./guis.html" class="page-nav-prev">GUIs</a><a href="./filling-out-pdfs.html" class="page-nav-next">Filling out PDFs</a></div>
+        </main>
+    </div>
+    
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const toggle = document.querySelector('.mobile-toggle');
+  const sidebar = document.querySelector('.sidebar');
+
+  if (toggle && sidebar) {
+    toggle.addEventListener('click', function() {
+      sidebar.classList.toggle('open');
+    });
+
+    // Close sidebar when clicking on a link (mobile)
+    sidebar.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        if (window.innerWidth <= 768) {
+          sidebar.classList.remove('open');
+        }
+      });
+    });
+  }
+
+  // Add smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
